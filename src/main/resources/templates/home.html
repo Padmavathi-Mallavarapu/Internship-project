@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JobPortal - Find Your Dream Job</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main class="flex-grow-1">
+
+    <!-- Hero + search -->
+    <section class="hero">
+        <div class="container text-center">
+            <h1 class="display-5 fw-bold text-white mb-2">Find Your Dream Job Today</h1>
+            <p class="lead text-white-50 mb-4">
+                <span th:text="${openJobs}">0</span> open positions waiting for you
+            </p>
+
+            <form th:action="@{/jobs}" method="get" class="search-box mx-auto">
+                <div class="row g-2">
+                    <div class="col-md-5">
+                        <div class="input-group">
+                            <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                            <input type="text" name="keyword" class="form-control"
+                                   placeholder="Job title, skills or company">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="input-group">
+                            <span class="input-group-text bg-white"><i class="bi bi-geo-alt"></i></span>
+                            <input type="text" name="location" class="form-control" placeholder="City or location">
+                        </div>
+                    </div>
+                    <div class="col-md-3 d-grid">
+                        <button type="submit" class="btn btn-warning fw-semibold">Search Jobs</button>
+                    </div>
+                </div>
+            </form>
+
+            <div class="mt-4">
+                <span class="text-white-50 me-2">Popular:</span>
+                <a class="badge rounded-pill text-bg-light text-decoration-none me-1" th:href="@{/jobs(keyword='Java')}">Java</a>
+                <a class="badge rounded-pill text-bg-light text-decoration-none me-1" th:href="@{/jobs(keyword='Python')}">Python</a>
+                <a class="badge rounded-pill text-bg-light text-decoration-none me-1" th:href="@{/jobs(location='Hyderabad')}">Hyderabad</a>
+                <a class="badge rounded-pill text-bg-light text-decoration-none me-1" th:href="@{/jobs(location='Bangalore')}">Bangalore</a>
+                <a class="badge rounded-pill text-bg-light text-decoration-none" th:href="@{/jobs(keyword='Intern')}">Internships</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured / recent jobs -->
+    <section class="container mt-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="section-title mb-0">Featured &amp; Recent Jobs</h2>
+            <a th:href="@{/jobs}" class="btn btn-outline-primary btn-sm">View all jobs</a>
+        </div>
+
+        <div class="row g-4" th:if="${!recentJobs.isEmpty()}">
+            <div class="col-md-6 col-lg-4" th:each="job : ${recentJobs}">
+                <div th:replace="~{fragments/job-card :: card(${job})}"></div>
+            </div>
+        </div>
+        <div class="alert alert-info" th:if="${recentJobs.isEmpty()}">
+            No open jobs at the moment. Please check back soon.
+        </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="container mt-5">
+        <h2 class="section-title text-center mb-4">How It Works</h2>
+        <div class="row g-4 text-center">
+            <div class="col-md-4">
+                <div class="feature-box">
+                    <i class="bi bi-person-plus-fill"></i>
+                    <h5>1. Create an account</h5>
+                    <p class="text-muted mb-0">Register as a job seeker and upload your resume.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-box">
+                    <i class="bi bi-search"></i>
+                    <h5>2. Search jobs</h5>
+                    <p class="text-muted mb-0">Find jobs by role and location in seconds.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-box">
+                    <i class="bi bi-send-check-fill"></i>
+                    <h5>3. Apply &amp; track</h5>
+                    <p class="text-muted mb-0">Apply online and follow your application status.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

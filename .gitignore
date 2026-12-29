@@ -1,0 +1,22 @@
+# Maven build output
+target/
+
+# Uploaded resumes and user files (keep folder placeholder only)
+uploads/*
+!uploads/.gitkeep
+
+# Local environment / credentials
+.env
+.env.*
+!.env.example
+application-local.properties
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+
+# OS / logs
+.DS_Store
+Thumbs.db
+*.log

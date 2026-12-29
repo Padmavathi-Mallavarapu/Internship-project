@@ -1,0 +1,133 @@
+/* ---------- Online Job Portal - custom styles (on top of Bootstrap 5) ---------- */
+:root {
+    --jp-primary: #2457d6;
+    --jp-primary-dark: #163a94;
+    --jp-dark: #0f172a;
+    --jp-light: #f4f7fc;
+}
+
+body {
+    background-color: var(--jp-light);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #1f2937;
+}
+
+a { color: var(--jp-primary); }
+
+.btn-primary {
+    --bs-btn-bg: var(--jp-primary);
+    --bs-btn-border-color: var(--jp-primary);
+    --bs-btn-hover-bg: var(--jp-primary-dark);
+    --bs-btn-hover-border-color: var(--jp-primary-dark);
+    --bs-btn-active-bg: var(--jp-primary-dark);
+    --bs-btn-active-border-color: var(--jp-primary-dark);
+}
+.btn-outline-primary {
+    --bs-btn-color: var(--jp-primary);
+    --bs-btn-border-color: var(--jp-primary);
+    --bs-btn-hover-bg: var(--jp-primary);
+    --bs-btn-hover-border-color: var(--jp-primary);
+    --bs-btn-active-bg: var(--jp-primary);
+}
+.nav-pills .nav-link.active { background-color: var(--jp-primary); }
+
+/* ---------- navbar ---------- */
+.navbar-jp {
+    background: linear-gradient(90deg, var(--jp-dark), var(--jp-primary-dark));
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .2);
+}
+
+/* ---------- hero & banner ---------- */
+.hero {
+    background: linear-gradient(135deg, var(--jp-primary-dark) 0%, var(--jp-primary) 55%, #4c8bf5 100%);
+    padding: 80px 0 70px;
+}
+.page-banner {
+    background: linear-gradient(135deg, var(--jp-primary-dark), var(--jp-primary));
+    padding: 30px 0;
+}
+.search-box {
+    max-width: 900px;
+    background: rgba(255, 255, 255, .15);
+    padding: 14px;
+    border-radius: 14px;
+    backdrop-filter: blur(4px);
+}
+.search-box .form-control,
+.search-box .input-group-text,
+.search-box .btn { height: 48px; }
+
+/* ---------- headings ---------- */
+.section-title {
+    font-weight: 700;
+    position: relative;
+    padding-bottom: 10px;
+}
+.section-title::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 50px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--jp-primary);
+}
+.section-title.text-center::after { left: 50%; transform: translateX(-50%); }
+
+/* ---------- job cards ---------- */
+.job-card {
+    border: 1px solid #e5eaf3;
+    border-radius: 14px;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+.job-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(36, 87, 214, .15) !important;
+}
+
+/* ---------- feature boxes, stat boxes ---------- */
+.feature-box {
+    background: #fff;
+    border-radius: 14px;
+    padding: 28px 20px;
+    height: 100%;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, .06);
+}
+.feature-box i { font-size: 2.2rem; color: var(--jp-primary); }
+.feature-box h5 { margin-top: 12px; }
+
+.stat-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px;
+    height: 100%;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, .06);
+}
+.stat-number { font-size: 2rem; font-weight: 700; color: var(--jp-primary); line-height: 1.1; }
+
+/* ---------- job details ---------- */
+.info-tile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--jp-light);
+    border-radius: 10px;
+    padding: 12px 14px;
+}
+.info-tile i { font-size: 1.4rem; color: var(--jp-primary); }
+.pre-line { white-space: pre-line; }
+
+/* ---------- auth pages ---------- */
+.auth-card { border: 0; border-radius: 16px; }
+.demo-box {
+    background: #eef3ff;
+    border: 1px dashed var(--jp-primary);
+    border-radius: 10px;
+    padding: 10px 14px;
+}
+
+/* ---------- footer ---------- */
+.footer-jp { background: var(--jp-dark); color: #cbd5e1; }
+.footer-jp a { color: #cbd5e1; text-decoration: none; }
+.footer-jp a:hover { color: #fff; text-decoration: underline; }
